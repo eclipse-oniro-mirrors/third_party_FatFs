@@ -14,7 +14,8 @@
 #define FF_MEM_BLOCK_NUM     (FAT_MAX_OPEN_FILES + FF_VOLUMES)
 #define FF_MEMBOX_HEAD_SIZE  (sizeof(LOS_MEMBOX_INFO) + OS_MEMBOX_NODE_HEAD_SIZE * FF_MEM_BLOCK_NUM)
 #define FF_MEMBOX_ALLOC_SIZE (FF_MAX_SS * FF_MEM_BLOCK_NUM + FF_MEMBOX_HEAD_SIZE)
-static unsigned char g_ffMemBoxArray[FF_MEMBOX_ALLOC_SIZE] = {0};
+static unsigned char g_ffMemBoxArray[FF_MEMBOX_ALLOC_SIZE]
+    __attribute__((aligned(__alignof__(LOS_MEMBOX_INFO)))) = {0};
 #endif
 
 void ff_memset (void* dst,
